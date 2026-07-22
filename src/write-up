@@ -1,0 +1,21 @@
+1. Which part was hardest to connect together and why?
+
+The most challenging part was integrating multiple technologies so that they worked together seamlessly. Individually, JWT authentication, WebSockets, CSV uploads, React Context, and Recharts were manageable, but combining them into a single application required careful coordination. Every authenticated request had to include a valid JWT token, uploaded CSV data had to be validated before insertion into MySQL, activity logs needed to be written after every database modification, and WebSocket events had to notify all connected clients instantly. Maintaining synchronization between the backend database and the frontend dashboard without requiring a page refresh was the most complex aspect of the project.
+
+
+2. Explain how the CSV upload works end to end.
+
+The CSV upload process begins when the user selects a CSV file from the file input on the Data Management page. React stores the selected file in component state and displays a preview of the first five rows using the FileReader API. When the user clicks Upload All, the file is sent to the backend using a multipart/form-data POST request.
+On the Flask backend, the uploaded file is received using request.files. Python's CSV module reads each row, validates the department, metric name, metric value, and date, and inserts the records into the metrics table in MySQL. After all records are inserted successfully, an entry is added to the activity_log table describing the upload operation. Finally, the backend emits an activity_update WebSocket event so that connected dashboard clients receive the new activity immediately. The frontend then displays a success toast showing how many records were uploaded successfully and refreshes the dashboard statistics.
+
+
+3. How does the activity feed update in real time?
+
+When a user uploads a CSV file, the frontend sends the file to the Flask API. After successfully inserting the records into MySQL, the backend creates a corresponding entry in the activity_log table. Immediately afterward, Flask-SocketIO emits an activity_update event containing the latest activity information.
+On the frontend, the SocketContext maintains an active WebSocket connection to the server. The ActivityFeed component listens for the activity_update event. As soon as the event is received, React updates the activity list state, causing the UI to re-render automatically. This allows all connected users to see the latest activity without refreshing the page.
+
+
+4. Which concept changed your thinking the most?
+The concept that changed my approach to software development the most was React Context combined with JWT authentication. Earlier, I managed state locally within components, which led to repeated code and complicated prop passing. Using Context allowed application-wide state management for authentication, themes, and WebSocket connections, making the application much cleaner and easier to maintain.
+JWT authentication also demonstrated how modern applications securely identify users without relying on server-side sessions. It enabled protected routes, role-based access control, and secure API communication using authorization headers. Together, these concepts made the application more scalable, modular, and aligned with real-world software architecture.
+

@@ -1,0 +1,347 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+
+html,
+body,
+#root {
+
+  width: 100%;
+
+  min-height: 100%;
+
+  font-family:
+
+    "Inter",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+}
+
+
+
+body {
+
+  background: #f5f7fb;
+
+  color: #333;
+
+  transition: 0.3s ease;
+
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+
+a {
+
+  text-decoration: none;
+
+  color: inherit;
+
+}
+
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+
+button {
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+}
+
+
+
+button:disabled {
+
+  cursor: not-allowed;
+
+  opacity: 0.6;
+
+}
+
+
+
+/* =========================
+   INPUTS
+========================= */
+
+
+input,
+select,
+textarea {
+
+  font-family: inherit;
+
+  outline: none;
+
+}
+
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+
+.container {
+
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: auto;
+
+  padding: 20px;
+
+}
+
+
+
+/* =========================
+   CARDS
+========================= */
+
+
+.card {
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  box-shadow:
+
+    0 3px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+
+
+/* =========================
+   TABLE
+========================= */
+
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+}
+
+
+th {
+
+  text-align: left;
+
+}
+
+
+td,
+th {
+
+  padding: 12px;
+
+}
+
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+
+::-webkit-scrollbar {
+
+  width: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+  background: #eee;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+  background: #1976d2;
+
+  border-radius: 10px;
+
+}
+
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+
+body.dark {
+
+
+  background: #121212;
+
+  color: white;
+
+
+}
+
+
+body.dark .card {
+
+
+  background: #242424;
+
+  color: white;
+
+
+}
+
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+
+
+  background: #333;
+
+  color: white;
+
+  border-color: #555;
+
+
+}
+
+
+body.dark table {
+
+
+  color: white;
+
+
+}
+
+
+body.dark td,
+body.dark th {
+
+
+  border-color: #444;
+
+
+}
+
+
+
+/* =========================
+   LOADING
+========================= */
+
+
+.loading {
+
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  height: 200px;
+
+  font-size: 20px;
+
+  font-weight: bold;
+
+
+}
+
+
+
+/* =========================
+   ERROR PAGE
+========================= */
+
+
+.error-page {
+
+
+  height: 100vh;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+
+}
+
+
+.error-page h1 {
+
+
+  font-size: 70px;
+
+  color: #d32f2f;
+
+
+}
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+
+@media(max-width:768px) {
+
+
+  .container {
+
+    padding: 10px;
+
+  }
+
+
+  table {
+
+    display: block;
+
+    overflow-x: auto;
+
+  }
+
+
+}
